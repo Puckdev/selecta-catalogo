@@ -1,5 +1,22 @@
 window.SELECTA_PRODUCTS = [
   {
+    "id": "SEL-010",
+    "slug": "aaa",
+    "name": "aaa",
+    "category": "aceites",
+    "price": 12,
+    "stockStatus": "available",
+    "image": "assets/images/p-aaa-mxkufww3.webp",
+    "imageAlt": "aaa",
+    "shortDescription": "",
+    "description": "",
+    "size": "",
+    "origin": "",
+    "featured": false,
+    "tags": [],
+    "details": {}
+  },
+  {
     "id": "SEL-009",
     "slug": "ten-fe",
     "name": "ten fe",
