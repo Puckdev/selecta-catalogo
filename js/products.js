@@ -5,7 +5,7 @@ window.SELECTA_PRODUCTS = [
     "name": "ten fe",
     "category": "aceites",
     "price": 12000,
-    "stockStatus": "available",
+    "stockStatus": "on-order",
     "image": "assets/images/p-ten-fe-mxku987h.webp",
     "imageAlt": "fe",
     "shortDescription": "ss",
