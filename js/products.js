@@ -1,22 +1,5 @@
 window.SELECTA_PRODUCTS = [
   {
-    "id": "SEL-009",
-    "slug": "galleta",
-    "name": "galleta",
-    "category": "jabones",
-    "price": 1200,
-    "stockStatus": "available",
-    "image": "assets/images/p-galleta-mxkts6up.webp",
-    "imageAlt": "galleta",
-    "shortDescription": "",
-    "description": "",
-    "size": "100ml",
-    "origin": "",
-    "featured": false,
-    "tags": [],
-    "details": {}
-  },
-  {
     "id": "SEL-001",
     "slug": "aceite-de-romero",
     "name": "Aceite de romero",
