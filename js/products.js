@@ -1,5 +1,22 @@
 window.SELECTA_PRODUCTS = [
   {
+    "id": "SEL-009",
+    "slug": "ten-fe",
+    "name": "ten fe",
+    "category": "aceites",
+    "price": 12000,
+    "stockStatus": "available",
+    "image": "assets/images/p-ten-fe-mxku987h.webp",
+    "imageAlt": "fe",
+    "shortDescription": "ss",
+    "description": "sss",
+    "size": "",
+    "origin": "eu",
+    "featured": false,
+    "tags": [],
+    "details": {}
+  },
+  {
     "id": "SEL-001",
     "slug": "aceite-de-romero",
     "name": "Aceite de romero",
