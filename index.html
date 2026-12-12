@@ -4,15 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#263525">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="SELECTA: catálogo de productos de cuidado personal, belleza y bienestar. Entregas coordinadas en Cienfuegos, Cuba.">
   <title>SELECTA | Beauty · Care · Wellness</title>
+  <link rel="canonical" href="https://puckdev.github.io/selecta-catalogo/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="SELECTA">
+  <meta property="og:title" content="SELECTA | Beauty · Care · Wellness">
+  <meta property="og:description" content="Catálogo de cuidado personal, belleza y bienestar. Consulta por WhatsApp · Entregas coordinadas en Cienfuegos.">
+  <meta property="og:url" content="https://puckdev.github.io/selecta-catalogo/">
+  <meta property="og:image" content="https://puckdev.github.io/selecta-catalogo/assets/images/og-selecta.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SELECTA, Beauty · Care · Wellness: frasco de aceite, jabones y una flor blanca">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SELECTA | Beauty · Care · Wellness">
+  <meta name="twitter:description" content="Catálogo de cuidado personal, belleza y bienestar en Cienfuegos.">
+  <meta name="twitter:image" content="https://puckdev.github.io/selecta-catalogo/assets/images/og-selecta.jpg">
+
   <link rel="icon" type="image/svg+xml" href="assets/selecta-mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="preload" as="image" href="assets/images/hero-botanico.webp" type="image/webp">
   <link rel="stylesheet" href="css/styles.css">
   <script defer src="js/config.js"></script>
   <script defer src="js/products.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
   <div class="announcement-bar">
     <div class="container announcement-inner">
       <span><span class="announcement-dot"></span> Atención y entregas coordinadas en Cienfuegos</span>
@@ -50,6 +79,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8.8 2.2Z"/></svg>
         <span id="favorite-count">0</span>
       </a>
+      <button type="button" class="header-list" id="list-toggle" aria-label="Abrir mi lista de consulta" aria-haspopup="dialog" aria-controls="list-drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <span id="list-count">0</span>
+      </button>
     </div>
   </header>
 
@@ -81,14 +114,7 @@
           <p class="eyebrow">Encuentra lo que buscas</p>
           <h2 id="categories-title">Explora por categoría</h2>
         </div>
-        <div class="category-list" id="category-list" aria-label="Categorías del catálogo">
-          <button class="category-tile active" data-category="all" type="button"><span class="category-symbol">✳</span><span>Todos</span></button>
-          <button class="category-tile" data-category="aceites" type="button"><span class="category-symbol">◉</span><span>Aceites</span></button>
-          <button class="category-tile" data-category="jabones" type="button"><span class="category-symbol">▰</span><span>Jabones</span></button>
-          <button class="category-tile" data-category="cabello" type="button"><span class="category-symbol">〰</span><span>Cuidado capilar</span></button>
-          <button class="category-tile" data-category="piel" type="button"><span class="category-symbol">✧</span><span>Cuidado de la piel</span></button>
-          <button class="category-tile" data-category="combos" type="button"><span class="category-symbol">◇</span><span>Combos</span></button>
-        </div>
+        <div class="category-list" id="category-list" aria-label="Categorías del catálogo"></div>
       </div>
     </section>
 
@@ -128,14 +154,14 @@
         </div>
 
         <div class="results-line"><span id="results-count" aria-live="polite">Mostrando productos</span><button id="clear-filters" class="clear-button" type="button">Limpiar filtros</button></div>
-        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <div class="product-grid" id="product-grid"></div>
         <div class="empty-state" id="empty-state" hidden>
           <span class="empty-symbol">⌕</span>
           <h3>No encontramos productos</h3>
           <p>Prueba con otra búsqueda o elimina alguno de los filtros.</p>
           <button class="button button-outline" id="empty-clear" type="button">Ver todo el catálogo</button>
         </div>
-        <div class="catalog-footnote"><span class="footnote-mark">i</span><span id="catalog-footnote-text">La disponibilidad y el precio se confirman al realizar la consulta. Los artículos mostrados son ejemplos de demostración.</span></div>
+        <div class="catalog-footnote"><span class="footnote-mark">i</span><span id="catalog-footnote-text"></span></div>
       </div>
     </section>
 
@@ -174,11 +200,13 @@
           <p class="section-subtitle">Algunos detalles para ayudarte a comprar con claridad.</p>
         </div>
         <div class="faq-list">
-          <details class="faq-item"><summary>¿Dónde realizan las entregas?</summary><p>En esta etapa inicial coordinamos entregas dentro de Cienfuegos. La cobertura, el punto de encuentro o el costo de entrega se confirma al conversar sobre el pedido.</p></details>
-          <details class="faq-item"><summary>¿Cómo sé si un producto está disponible?</summary><p>El catálogo muestra una disponibilidad orientativa. Antes de confirmar cualquier pedido revisaremos contigo las existencias o el plazo estimado si el artículo es bajo pedido.</p></details>
+          <details class="faq-item"><summary>¿Dónde realizan las entregas?</summary><p>Por ahora coordinamos entregas dentro de Cienfuegos. La cobertura, el punto de encuentro y el costo de entrega se confirman al conversar sobre el pedido.</p></details>
+          <details class="faq-item"><summary>¿Cómo sé si un producto está disponible?</summary><p>El catálogo muestra una disponibilidad orientativa. Antes de confirmar el pedido revisamos contigo las existencias o el plazo estimado si el artículo es bajo pedido.</p></details>
           <details class="faq-item"><summary>¿Cómo puedo realizar un pedido?</summary><p>Selecciona el producto y pulsa «Consultar por WhatsApp». Te ayudaremos a confirmar precio, disponibilidad, forma de pago y entrega.</p></details>
-          <details class="faq-item"><summary>¿Los precios del catálogo son definitivos?</summary><p>No en esta versión de demostración. Los precios y productos de ejemplo deben sustituirse por los datos reales y confirmarse antes de publicar el catálogo.</p></details>
-          <details class="faq-item"><summary>¿Puedo solicitar un producto que no aparece?</summary><p>Puedes escribirnos para consultar. No garantizamos disponibilidad hasta confirmarla con nuestros proveedores.</p></details>
+          <details class="faq-item"><summary>¿Los precios del catálogo son definitivos?</summary><p>Pueden variar según la disponibilidad. Te confirmamos el precio final por WhatsApp antes de cerrar el pedido.</p></details>
+          <details class="faq-item"><summary>¿Cómo se paga el pedido?</summary><p>La forma de pago se acuerda contigo por WhatsApp al confirmar el pedido, junto con la entrega. Esta página no procesa pagos.</p></details>
+          <details class="faq-item"><summary>¿Puedo consultar varios productos a la vez?</summary><p>Sí. Pulsa «Añadir a mi lista» en cada producto que te interese y envía la lista completa en un solo mensaje de WhatsApp.</p></details>
+          <details class="faq-item"><summary>¿Puedo solicitar un producto que no aparece?</summary><p>Escríbenos y lo consultamos. La disponibilidad se confirma con nuestros proveedores.</p></details>
         </div>
       </div>
     </section>
@@ -186,7 +214,7 @@
     <section class="contact-section" id="contacto">
       <div class="container contact-inner">
         <div><p class="eyebrow eyebrow-light">Estamos para ayudarte</p><h2>¿Buscas algo especial?</h2><p>Cuéntanos qué producto te interesa y te ayudaremos a consultar las opciones disponibles en Cienfuegos.</p></div>
-        <button class="button button-light" id="general-whatsapp" type="button">Contactar por WhatsApp <span aria-hidden="true">↗</span></button>
+        <div class="contact-actions"><button class="button button-light" id="general-whatsapp" type="button">Contactar por WhatsApp <span aria-hidden="true">↗</span></button><p class="contact-hours" id="contact-hours" hidden></p></div>
       </div>
     </section>
   </main>
@@ -200,6 +228,7 @@
       <p class="footer-mantra">Belleza natural. Cuidado consciente.</p>
       <nav class="footer-links" aria-label="Enlaces del pie de página"><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
     </div>
+    <div class="container footer-social" id="footer-social" hidden></div>
     <div class="container footer-bottom"><span>© <span id="current-year"></span> SELECTA. Todos los derechos reservados.</span><span>Cienfuegos, Cuba</span><a href="#inicio">Volver arriba ↑</a></div>
   </footer>
 
@@ -217,10 +246,34 @@
         <p id="modal-description" class="modal-description"></p>
         <dl class="product-specs" id="modal-specs"></dl>
         <div class="product-detail-sections" id="modal-detail-sections"></div>
-        <p class="modal-disclaimer" id="modal-disclaimer">Los datos de esta ficha son de demostración. Antes de publicar un artículo real, confirma la información en su etiqueta y documentación del fabricante.</p>
-        <div class="modal-actions"><button class="button button-dark" id="modal-whatsapp" type="button">Consultar por WhatsApp <span aria-hidden="true">↗</span></button><button class="button button-outline" id="modal-share" type="button">Compartir producto</button></div>
+        <p class="modal-disclaimer" id="modal-disclaimer"></p>
+        <div class="modal-actions"><button class="button button-dark" id="modal-whatsapp" type="button">Consultar por WhatsApp <span aria-hidden="true">↗</span></button><button class="button button-outline" id="modal-add" type="button">Añadir a mi lista</button><button class="button button-outline" id="modal-share" type="button">Compartir producto</button></div>
       </div>
     </section>
+  </div>
+
+  <div class="drawer-backdrop" id="list-drawer" hidden>
+    <aside class="list-drawer" role="dialog" aria-modal="true" aria-labelledby="list-title">
+      <header class="drawer-header">
+        <div><p class="eyebrow">Consulta por WhatsApp</p><h2 id="list-title">Mi lista</h2></div>
+        <button class="modal-close drawer-close" id="list-close" type="button" aria-label="Cerrar mi lista">×</button>
+      </header>
+      <div class="drawer-body">
+        <ul class="list-items" id="list-items"></ul>
+        <div class="list-empty" id="list-empty">
+          <span class="empty-symbol" aria-hidden="true">◇</span>
+          <h3>Tu lista está vacía</h3>
+          <p>Añade los productos que te interesen y envíalos juntos en un solo mensaje.</p>
+          <button class="button button-outline" id="list-browse" type="button">Ver el catálogo</button>
+        </div>
+      </div>
+      <footer class="drawer-footer" id="list-footer">
+        <div class="list-total"><span>Total estimado</span><strong id="list-total"></strong></div>
+        <p class="list-note" id="list-note">El precio y la disponibilidad se confirman por WhatsApp antes de cerrar el pedido.</p>
+        <button class="button button-dark" id="list-send" type="button">Enviar lista por WhatsApp <span aria-hidden="true">↗</span></button>
+        <button class="text-button" id="list-clear" type="button">Vaciar lista</button>
+      </footer>
+    </aside>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

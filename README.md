@@ -1,86 +1,93 @@
-# SELECTA — Catálogo digital
+# SELECTA
 
-Catálogo estático para presentar y consultar productos de cuidado personal en Cienfuegos. Está construido con HTML, CSS y JavaScript puro: no necesita Django, base de datos, Node.js ni instalación de dependencias.
+Catálogo web de productos de cuidado personal, belleza y bienestar. Los pedidos se hacen por WhatsApp. Es un sitio estático (HTML, CSS y JavaScript, sin servidor ni base de datos) que se publica en GitHub Pages.
 
-## Abrir localmente
+Web: https://puckdev.github.io/selecta-catalogo/
 
-1. Descarga y extrae la carpeta `SELECTA-catalogo`.
-2. Abre `index.html` con doble clic para revisar el sitio.
-3. Para editar, abre la carpeta en Visual Studio Code.
+## Qué tiene
 
-## Configurar antes de compartir
+- Catálogo con búsqueda, categorías, filtro de disponibilidad, orden y favoritos.
+- «Mi lista»: el cliente reúne varios productos y los envía en un solo mensaje de WhatsApp.
+- Ficha de cada producto con enlace propio.
+- Panel de administración en `/admin/` para crear, editar y borrar productos sin tocar código.
+- Funciona con conexión lenta y mantiene lo último que cargó si se pierde la señal.
 
-1. Abre `js/config.js` y configura el número de WhatsApp real en formato internacional, solo dígitos.
-2. Revisa `demoMode`. Déjalo en `true` mientras existan datos ficticios: los precios se identificarán como muestra y la ficha advertirá que la información es ilustrativa.
-3. Sustituye los productos y fotografías de ejemplo por datos e imágenes reales.
-4. Confirma la moneda en `currency` (el proyecto está configurado inicialmente en CUP como ejemplo).
-5. Revisa textos, cobertura de entrega, precios, disponibilidad y documentación comercial/sanitaria antes de ofrecer productos.
+## Estructura
 
-No publiques datos privados, credenciales, contraseñas ni números bancarios en el repositorio. Recuerda que un sitio GitHub Pages es público en Internet.
-
-## Cómo añadir productos
-
-La lista está en `js/products.js`. Cada producto tiene un bloque con `id`, `slug`, `name`, `category`, `price`, `stockStatus`, `image`, descripciones, etiquetas y un objeto `details` ampliado.
-
-La ficha de producto puede mostrar marca, tipo, presentación, contenido neto, fabricante, origen, aroma, textura, indicaciones, ingredientes, modo de empleo, precauciones, conservación, lote y vencimiento. Si un dato no aplica, puedes dejarlo vacío (`""`) y no se mostrará.
-
-**Guía paso a paso:** abre `GUIA-AGREGAR-PRODUCTOS.md`. Incluye una plantilla completa lista para copiar y adaptar.
-
-## Disponibilidad
-
-- `available`: en existencia.
-- `on-order`: bajo pedido.
-- `out`: agotado.
-
-`stockCount` es interno y no muestra la cantidad exacta al público.
-
-## Publicar en GitHub Pages
-
-GitHub Pages puede alojar este sitio estático. Con GitHub Free, el repositorio utilizado para Pages debe ser público. El sitio publicado es visible públicamente, incluso si un plan permite que el repositorio sea privado.
-
-1. Crea o inicia sesión en una cuenta de GitHub.
-2. Crea un repositorio nuevo llamado `selecta-catalogo` y selecciona **Public**.
-3. En tu computadora, extrae el ZIP. Abre la carpeta `SELECTA-catalogo`.
-4. Sube **el contenido de esa carpeta** al nivel principal del repositorio: `index.html`, `css`, `js`, `assets`, `README.md`, `.nojekyll` y la guía. No subas una carpeta contenedora adicional; `index.html` debe quedar en la raíz del repositorio.
-5. En GitHub abre **Settings → Pages**.
-6. En **Build and deployment**, elige **Deploy from a branch**.
-7. Selecciona la rama `main` y la carpeta `/(root)`, y pulsa **Save**.
-8. Espera a que termine el despliegue. En esa misma sección GitHub mostrará el enlace **Visit site**. La dirección suele tener esta forma: `https://TU-USUARIO.github.io/selecta-catalogo/`.
-
-Los nombres exactos de algunas opciones pueden cambiar en la interfaz de GitHub. La guía oficial está enlazada más abajo.
-
-### Actualizar el catálogo después
-
-Cuando edites `js/products.js`, reemplaces una fotografía o cambies un archivo, vuelve al repositorio de GitHub y sube el archivo actualizado conservando su misma ruta. Cada cambio en la rama y carpeta configuradas dispara una nueva publicación.
-
-### Importante sobre GitHub Pages
-
-GitHub Pages sirve archivos estáticos. No tiene un panel para agregar productos desde la web, no guarda pedidos ni inventario y no procesa pagos. Los cambios se hacen en los archivos del proyecto y se vuelven a publicar. Para tener un panel de administración más adelante será necesario incorporar un CMS o un backend.
-
-## Archivos del proyecto
-
-```text
-SELECTA-catalogo/
-├── index.html
-├── README.md
-├── GUIA-AGREGAR-PRODUCTOS.md
-├── .nojekyll
-├── css/
-│   └── styles.css
-├── js/
-│   ├── config.js
-│   ├── products.js
-│   └── app.js
-└── assets/
-    ├── selecta-mark.svg
-    └── images/
+```
+index.html          página principal
+404.html            página de error
+sw.js               caché para conexiones lentas
+site.webmanifest    datos para instalar la web en el móvil
+robots.txt
+sitemap.xml
+css/styles.css
+js/app.js           lógica del catálogo
+js/config.js        contacto, moneda, categorías (lo escribe el panel)
+js/products.js      lista de productos (lo escribe el panel)
+admin/              panel de administración
+assets/             logo, iconos e imágenes
 ```
 
-## Estado de esta versión
+`js/config.js` y `js/products.js` son los datos del sitio. Se pueden editar a mano, pero lo normal es usar el panel.
 
-Es un catálogo demostrativo y editable. No incluye panel administrativo, almacenamiento de pedidos, actualización automática de inventario, autenticación ni pagos. Los productos, precios, marcas, presentaciones, contenidos y existencias de muestra son ficticios; deben reemplazarse antes de vender.
+## Panel de administración
 
-## Documentación oficial
+Está en `https://puckdev.github.io/selecta-catalogo/admin/`. No hay ningún enlace hacia él desde la web y no aparece en buscadores.
 
-- [Crear un sitio con GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
-- [Configurar la fuente de publicación](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Desde ahí puedes:
+
+- Crear, editar, duplicar y eliminar productos (con foto, precio, categoría, detalles).
+- Cambiar la disponibilidad y marcar destacados desde la propia lista.
+- Crear, renombrar y ordenar categorías.
+- Poner el número de WhatsApp, el horario y las redes.
+- Quitar de una vez los productos de ejemplo.
+- Ver en la pestaña **Lanzamiento** qué falta antes de abrir la web al público.
+- Descargar una copia de seguridad en JSON.
+
+Los productos nuevos aparecen primero en el catálogo; los destacados van por delante de todos y los agotados al final.
+
+Los cambios se acumulan como borrador en el navegador y se envían al repositorio con **Publicar cambios**. La web se actualiza uno o dos minutos después.
+
+### Conectar el panel
+
+El panel guarda en GitHub usando un token personal. Se crea una sola vez:
+
+1. En la pantalla de acceso del panel, pulsa «Crear el token en GitHub». El formulario ya viene con el nombre, el permiso `Contents: Read and write` y 180 días de vigencia.
+2. En «Repository access» elige «Only select repositories» y marca `selecta-catalogo`.
+3. Pulsa «Generate token», copia el valor y pégalo en el panel.
+
+Con «Recordar en este dispositivo» marcado no hay que pegarlo cada vez (no lo marques en un equipo compartido). Cuando el token venza, se repite el proceso. No lo compartas ni lo subas al repositorio. Si crees que alguien lo vio, bórralo en GitHub y crea otro.
+
+## Antes de dar el enlace a clientes
+
+La pestaña **Lanzamiento** del panel revisa automáticamente lo esencial (WhatsApp, modo de ejemplo, productos de ejemplo, fotos, cambios sin publicar). Además, a mano:
+
+- [ ] Probar el WhatsApp desde un teléfono, con un producto y con «Mi lista».
+- [ ] Revisar los textos de «Nosotros», entregas y preguntas frecuentes en `index.html`.
+- [ ] Compartir el enlace en WhatsApp y comprobar que sale la imagen y el título.
+- [ ] Abrir la web desde un móvil con datos y comprobar que carga bien.
+
+## Fotos
+
+Las fotos se recortan en cuadrado y se pasan a WebP (760 px) al subirlas desde el panel. Si prefieres subirlas a mano, deja los archivos en `assets/images/` y usa ese mismo formato.
+
+## Seguridad
+
+- El repositorio puede ser público: cualquiera puede verlo y copiarlo, pero solo quien tenga permiso de escritura puede cambiarlo. Los cambios de otras personas solo llegan por pull request, que tú decides si aceptas.
+- Activa la verificación en dos pasos en la cuenta de GitHub. Es lo que más protege el sitio.
+- La web aplica una política de contenido (CSP) que bloquea scripts de otros orígenes, y el panel solo puede conectarse a `api.github.com`.
+- En el repositorio no hay contraseñas ni claves. Los datos de contacto que se publican son los del propio sitio.
+- GitHub Pages no permite configurar cabeceras HTTP propias. Si algún día se pone un dominio detrás de Cloudflare, se pueden añadir.
+
+## Dominio propio
+
+No es obligatorio. El enlace de `github.io` funciona con HTTPS sin coste. Si más adelante se compra un dominio, se configura en Settings → Pages → Custom domain y se actualiza `siteUrl` en Ajustes del panel y las direcciones de `index.html`, `robots.txt`, `sitemap.xml` y los enlaces de `404.html`.
+
+## Probar en local
+
+```
+python3 -m http.server 8000
+```
+
+y abrir http://localhost:8000. El panel necesita conexión a internet para hablar con GitHub.
