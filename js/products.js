@@ -1,5 +1,22 @@
 window.SELECTA_PRODUCTS = [
   {
+    "id": "SEL-009",
+    "slug": "galleta-rosa",
+    "name": "galleta rosa",
+    "category": "aceites",
+    "price": 120,
+    "stockStatus": "available",
+    "image": "assets/images/p-galleta-rosa-mxkukguv.webp",
+    "imageAlt": "fe",
+    "shortDescription": "fe",
+    "description": "",
+    "size": "100ml",
+    "origin": "",
+    "featured": false,
+    "tags": [],
+    "details": {}
+  },
+  {
     "id": "SEL-001",
     "slug": "aceite-de-romero",
     "name": "Aceite de romero",
