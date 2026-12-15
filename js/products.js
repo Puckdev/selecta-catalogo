@@ -166,7 +166,7 @@ window.SELECTA_PRODUCTS = [
     "name": "Mascarilla capilar",
     "category": "cabello",
     "price": 2000,
-    "stockStatus": "out",
+    "stockStatus": "available",
     "image": "assets/images/crema-corporal.webp",
     "imageAlt": "Tarro cosmético de crema sobre superficie clara",
     "shortDescription": "Mascarilla para cabello seco o maltratado.",
