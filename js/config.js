@@ -4,12 +4,12 @@ window.SELECTA_CONFIG = {
   "country": "Cuba",
   "currency": "CUP",
   "locale": "es-CU",
-  "whatsappNumber": "",
+  "whatsappNumber": "5355720181",
   "demoMode": true,
   "siteUrl": "https://puckdev.github.io/selecta-catalogo/",
   "instagram": "",
   "facebook": "",
-  "hours": "",
+  "hours": "Lunes a Viernes 8:00am - 4:00pm",
   "categories": [
     {
       "id": "aceites",
