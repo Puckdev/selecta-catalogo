@@ -515,11 +515,39 @@
 
   function listMessage() {
     const entries = listEntries();
-    const lines = entries.map(({ product, qty }) => `• ${qty} × ${product.name} (${product.id}) — ${formatPrice(product.price)}`);
+    const lines = entries.map(({ product, qty }, index) => {
+      const price = Number(product.price);
+      const hasPrice = Number.isFinite(price);
+      const detail = hasPrice
+        ? `${qty} × ${formatMoney(price)} = ${formatMoney(price * qty)}`
+        : `${qty} × Precio por consultar`;
+      const note = product.stockStatus === "on-order" ? " (bajo pedido)" : "";
+      return `${index + 1}. ${product.name} (${product.id})${note}\n   ${detail}`;
+    });
+    const units = listCount();
     const total = listTotal();
-    const parts = ["Hola, SELECTA. Quisiera consultar estos productos:", ...lines, ""];
-    if (total > 0) parts.push(`Total estimado: ${formatMoney(total)}${config.demoMode ? " (precios de muestra)" : ""}`);
-    parts.push("Quisiera confirmar precio, disponibilidad y opciones de entrega en Cienfuegos.", "Gracias.");
+    const hasUnpriced = entries.some(({ product }) => !Number.isFinite(Number(product.price)));
+    const parts = [
+      "Hola, SELECTA. Quisiera hacer este pedido:",
+      "",
+      "*MI LISTA*",
+      ...lines,
+      "",
+      `Artículos: ${units}`
+    ];
+    if (total > 0) {
+      parts.push(`*Total estimado: ${formatMoney(total)}*${config.demoMode ? " (precios de muestra)" : ""}`);
+      if (hasUnpriced) parts.push("(No incluye los artículos con precio por consultar)");
+    }
+    parts.push(
+      "",
+      "Quisiera confirmar disponibilidad, precio y opciones de entrega en Cienfuegos.",
+      "",
+      "Nombre:",
+      "Zona de entrega:",
+      "",
+      "Gracias."
+    );
     return parts.join("\n");
   }
 
@@ -564,10 +592,22 @@
   }
 
   function productMessage(product) {
-    const heading = product
-      ? `Hola, SELECTA. Me interesa este producto: ${product.name} (${product.id}).`
-      : "Hola, SELECTA. Quisiera información sobre sus productos.";
-    return `${heading}\nQuisiera confirmar precio, disponibilidad y opciones de entrega en Cienfuegos.\nGracias.`;
+    if (!product) return "Hola, SELECTA. Quisiera información sobre sus productos.\nGracias.";
+    const base = safeUrl(config.siteUrl) || window.location.href.split("#")[0];
+    const price = Number(product.price);
+    const lines = [
+      "Hola, SELECTA. Me interesa este producto:",
+      "",
+      `*${product.name}*`,
+      `Código: ${product.id}`,
+      `Precio: ${formatPrice(product.price)}${Number.isFinite(price) && config.demoMode ? " (precio de muestra)" : ""}`,
+      `Disponibilidad: ${stockLabel(product.stockStatus)}`,
+      `Ver producto: ${base}#producto=${encodeURIComponent(product.slug)}`,
+      "",
+      "Quisiera confirmar disponibilidad, precio y opciones de entrega en Cienfuegos.",
+      "Gracias."
+    ];
+    return lines.join("\n");
   }
 
   async function sendWhatsApp(message) {
